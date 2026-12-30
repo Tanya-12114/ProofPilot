@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: "1"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set in .env}
+      SUP_PASSWORD: ${SUP_PASSWORD:?set in .env}
+    volumes: [data:/app/data]
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?set in .env} --to app:8000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+volumes: {data: {}, caddy: {}}

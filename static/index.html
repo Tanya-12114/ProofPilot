@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SiteCheck Saathi</title>
+<meta name="claude:search" content="A field inspection app prototype for rooftop solar installation jobs. Technicians add photos and speak or type readings in Hindi or English, supervisors review flagged items, and users export reports. It has a dashboard, job list and review queue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#0f2038;--mute:#55647c;--line:#d3dae4;--nav:#0f2038;--sun:#ffb020;--bad:#b3261e;--ok:#17693a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1422;--card:#152238;--ink:#eef2f8;--mute:#a5b3c9;--line:#2d405f;--nav:#060c16;--bad:#ff8a80;--ok:#6fdc99;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1422;--card:#152238;--ink:#eef2f8;--mute:#a5b3c9;--line:#2d405f;--nav:#060c16;--bad:#ff8a80;--ok:#6fdc99;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100vh}
+nav{background:var(--nav);color:#fff;padding:16px 10px}nav b{display:block;font-size:18px;padding:0 10px 16px;color:var(--sun)}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;margin-bottom:4px}nav button.on{background:var(--sun);color:#0f2038;font-weight:700}
+main{padding:24px;max-width:60rem;width:100%}h1{margin:0 0 12px;font-size:24px}h2{font-size:17px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{font-size:30px;font-weight:700}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}button{cursor:pointer}
+.go{background:var(--sun);color:#0f2038;border:0;font-weight:700}label{display:block;margin:8px 0;color:var(--mute)}label input,label select,.full{display:block;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.between{justify-content:space-between}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.mute{color:var(--mute)}
+img{max-width:100%;max-height:220px;border-radius:8px;display:block}
+.cells{display:flex;gap:4px;margin:8px 0 14px}.cells i{flex:1;height:12px;background:var(--line);transform:skewX(-20deg)}.cells i.on{background:var(--sun)}
+.bar{height:10px;background:var(--sun);border-radius:4px;min-width:4px}
+@media(max-width:700px){.app{display:block}nav{display:flex;gap:4px;overflow-x:auto;padding:8px}nav b{display:none}nav button{width:auto;white-space:nowrap}main{padding:14px}}
+</style>
+<div class="app"><nav id="nav"></nav><main id="main" aria-live="polite"></main></div>
+<script src="/app.js"></script>
