@@ -23,6 +23,27 @@ img{max-width:100%;max-height:220px;border-radius:8px;display:block}
 .cells{display:flex;gap:4px;margin:8px 0 14px}.cells i{flex:1;height:12px;background:var(--line);transform:skewX(-20deg)}.cells i.on{background:var(--sun)}
 .bar{height:10px;background:var(--sun);border-radius:4px;min-width:4px}
 @media(max-width:700px){.app{display:block}nav{display:flex;gap:4px;overflow-x:auto;padding:8px}nav b{display:none}nav button{width:auto;white-space:nowrap}main{padding:14px}}
+:root{--sh:0 1px 2px #0f203812,0 8px 24px #0f203810}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+.app{grid-template-columns:240px minmax(0,1fr)}
+nav{padding:22px 14px;background:linear-gradient(180deg,var(--nav),#16335c)}
+nav b{font-size:20px;padding-bottom:24px}
+nav button{padding:11px 14px;border-radius:10px;opacity:.82}nav button:hover{background:#ffffff17;opacity:1}nav button.on{opacity:1}
+main{padding:32px 40px;max-width:1080px;margin:0 auto}
+h1{font-size:28px;letter-spacing:-.02em;margin-bottom:20px}
+.card{border-radius:16px;padding:22px;box-shadow:var(--sh);margin-bottom:16px}
+.grid{gap:16px;margin-bottom:16px}.grid .card{margin:0;border-top:4px solid var(--sun)}.stat{font-size:36px}
+button{border-radius:10px;font-weight:600;transition:filter .15s}button:hover{filter:brightness(.95)}
+input,select{border-radius:10px;padding:12px 14px}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.signin{grid-template-columns:minmax(0,1fr)}.signin nav{display:none}
+.signin main{max-width:none;padding:0;display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.hero{color:#fff;padding:8vw 6vw;display:flex;flex-direction:column;justify-content:center;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 72px),linear-gradient(145deg,#0f2038,#1d4476)}
+.hero b{color:#ffb020;font-size:20px}.hero h2{font-size:clamp(28px,3.6vw,46px);line-height:1.15;margin:20px 0}
+.hero li{margin:10px 0}
+.form{align-self:center;justify-self:center;width:min(380px,100% - 40px);padding:32px 0}
+.form button{width:100%;padding:13px;margin-top:12px}
+@media(max-width:700px){main{padding:16px}.signin main{grid-template-columns:minmax(0,1fr);align-content:start}.hero{padding:32px 24px}.hero ul{display:none}}
 </style>
 <div class="app"><nav id="nav"></nav><main id="main" aria-live="polite"></main></div>
 <script src="/app.js"></script>

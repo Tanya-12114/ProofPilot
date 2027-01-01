@@ -1,4 +1,3 @@
-
 const STEPS=[
 ['roof','Roof overview','text','Poori chhat ki photo lijiye aur koi rukawat ho to batayiye.','Photograph the whole roof and mention any obstruction.','Describe the roof and visible obstructions.'],
 ['panels','Panel count','panels','Saare panels ki photo lijiye aur ginti boliye.','Photograph all panels and say the count.','Count the solar panels visible.'],
@@ -11,9 +10,12 @@ let db={jobs:[],lang:'hi',role:''},view='dash',openId=null,cur={},me=null;
 async function api(path,body){const o=body===undefined?{}:{method:'POST',body:body instanceof FormData?body:JSON.stringify(body),headers:body instanceof FormData?{}:{'Content-Type':'application/json'}};
 const r=await fetch('/api/'+path,o),d=await r.json().catch(()=>null);if(!r.ok){if(r.status===401&&path!=='login'){me=null;loginView()}throw new Error(d&&typeof d.detail==='string'?d.detail:'Request failed. Check the values and try again.')}return d}
 const refresh=async()=>{db.jobs=await api('jobs');render()};
-async function start(){try{me=await api('me')}catch(e){return loginView()}db.role=me.role;await refresh()}
-function loginView(){document.getElementById('nav').replaceChildren(h('b',{},'SiteCheck Saathi'));const n=h('input',{autocomplete:'username'}),p=h('input',{type:'password',autocomplete:'current-password'}),msg=h('div');
-document.getElementById('main').replaceChildren(h('h1',{},'Sign in'),card(h('label',{},'Name',n),h('label',{},'Password',p),B('Sign in',async()=>{try{await api('login',{name:n.value,password:p.value});view='dash';await start()}catch(e){msg.replaceChildren(P(e.message,'bad'))}},'go'),msg))}
+async function start(){try{me=await api('me')}catch(e){return loginView()}db.role=me.role;document.querySelector('.app').classList.remove('signin');await refresh()}
+function loginView(){document.querySelector('.app').classList.add('signin');
+const n=h('input',{autocomplete:'username',required:'',placeholder:'e.g. tech'}),p=h('input',{type:'password',autocomplete:'current-password',required:''}),msg=h('div',{role:'alert'});
+const submit=async e=>{e.preventDefault();try{await api('login',{name:n.value.trim(),password:p.value});view='dash';await start()}catch(x){msg.replaceChildren(P(x.message,'bad'))}};
+document.getElementById('main').replaceChildren(h('section',{class:'hero'},h('b',{},'SiteCheck Saathi'),h('h2',{},'Finish the evidence before you leave the roof.'),h('ul',{},h('li',{},'Guided photo checklist in Hindi or English'),h('li',{},'Mismatches flagged on site'),h('li',{},'Reports ready for supervisor review'))),
+h('form',{class:'form',onsubmit:submit},h('h1',{},'Welcome back'),P('Sign in to continue your inspections.','mute'),h('label',{},'Name',n),h('label',{},'Password',p),h('button',{class:'go',type:'submit'},'Sign in'),msg))}
 function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k.startsWith('on'))e[k]=props[k];else e.setAttribute(k,props[k])}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
 const B=(t,fn,c)=>h('button',{onclick:fn,class:c||''},t);
 const card=(...k)=>h('div',{class:'card'},...k);
